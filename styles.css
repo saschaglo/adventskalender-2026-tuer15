@@ -453,35 +453,158 @@ h1, h2, h3 { line-height: 1.2; }
   color: var(--red);
 }
 
-.steps h2 {
-  margin: 1.5rem 0 1rem;
+a { color: var(--green); }
+
+/* ---------- Inhaltsverzeichnis ---------- */
+
+.toc__list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .5rem;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.toc a {
+  display: inline-block;
+  padding: .25rem .8rem;
+  border: 1px solid var(--holly);
+  border-radius: 999px;
+  background: #fff;
+  font-size: .9rem;
+  text-decoration: none;
+}
+
+/* ---------- Kapitel ---------- */
+
+.chapter { scroll-margin-top: 1rem; }
+
+.chapter h2 {
+  margin: 2.5rem 0 .75rem;
   text-align: center;
   font-size: clamp(1.5rem, 4vw, 2rem);
   font-style: italic;
   color: var(--red);
 }
 
-.steps__list,
-.tips {
+.chapter h3 { margin: 1.75rem 0 .75rem; font-style: italic; color: var(--green); }
+.chapter > p { margin: 0 0 1.25rem; }
+
+/* ---------- Fotogalerie ---------- */
+
+/* Wachstum und Basis proportional zum Seitenverhältnis: alle Fotos einer Zeile sind gleich hoch, nichts wird beschnitten */
+.gallery {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem .75rem;
+}
+
+.shot {
+  --r: 1.3333;
+  flex: var(--r) 1 calc(var(--r) * 14rem);
+  /* max. 20rem hoch, damit ein einzelnes Foto in der letzten Zeile nicht riesig wird */
+  max-width: calc(var(--r) * 20rem);
+  margin: 0;
+}
+
+.shot--portrait { --r: .75; }
+.shot--document { --r: .707; }
+.shot--seal { --r: 1.068; }
+.shot--wide { max-width: 100%; }
+
+.shot__link {
+  display: block;
+  aspect-ratio: var(--r);
+  overflow: hidden;
+  border: 1px solid var(--holly);
+  border-radius: .5rem;
+  box-shadow: 0 4px 14px rgba(47, 95, 58, .12);
+  cursor: zoom-in;
+  text-decoration: none;
+}
+
+.shot figcaption {
+  margin-top: .4rem;
+  font-size: .85rem;
+  line-height: 1.4;
+}
+
+.shot__link img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ---------- Materialien & Zertifikate ---------- */
+
+.materials { display: grid; gap: 1.25rem; }
+
+.cert {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  grid-template-columns: minmax(0, 11rem) 1fr;
   gap: 1.25rem;
+  align-items: start;
+}
+
+.cert .shot { max-width: none; }
+
+.button {
+  display: inline-block;
+  margin-top: .9rem;
+  padding: .5rem 1.1rem;
+  border-radius: 999px;
+  background: var(--green);
+  color: #fff;
+  font-size: .95rem;
+  text-decoration: none;
+}
+
+/* ---------- Downloads ---------- */
+
+.downloads {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: 1rem;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-/* 4 Schritte immer 2×2 statt 3+1 */
-.steps__list { grid-template-columns: repeat(2, 1fr); }
+.download {
+  display: flex;
+  align-items: center;
+  gap: .9rem;
+  height: 100%;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.download__icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  background: var(--red);
+  color: #fff;
+}
+
+.download small { color: var(--green); }
 
 @media (max-width: 30rem) {
-  .steps__list { grid-template-columns: 1fr; }
   /* Blocksatz reißt auf schmalen Zeilen Lücken */
   .message p { text-align: left; }
   /* Deko in die Ecke, damit sie nicht auf dem Badge liegt */
   .star--big { top: 1.5rem; right: 1.5rem; font-size: 1.6rem; }
   .star--small { top: 3.6rem; right: 2.4rem; }
   .flake--top { top: 1.7rem; right: 3.9rem; }
+  .cert { grid-template-columns: 1fr; }
+  .cert .shot { max-width: 14rem; }
 }
 
 /* Szene verkleinern statt beschneiden (passt unverkleinert erst ab ~600px); zoom schrumpft auch die Layout-Boxen */
@@ -489,8 +612,6 @@ h1, h2, h3 { line-height: 1.2; }
   .scene { height: 220px; gap: .5rem; }
   .scene > * { zoom: .65; }
 }
-
-.tips { margin-top: 1.5rem; }
 
 .card {
   padding: 1rem;
@@ -509,23 +630,84 @@ h1, h2, h3 { line-height: 1.2; }
   }
 }
 
-.card h2,
-.card h3 { margin: .6rem 0 .3rem; font-style: italic; color: var(--green); }
-.card h2 { font-size: 1.3rem; color: var(--red); }
+.card h3 { margin: 0 0 .4rem; font-style: italic; color: var(--green); }
 .card p { margin: 0; font-size: .95em; }
 
-.placeholder {
+/* ---------- Zoom-Modus ---------- */
+
+body:has(.zoom[open]) { overflow: hidden; }
+
+.zoom {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 4rem 4.5rem 1.5rem;
+  border: 0;
+  background: rgba(8, 20, 12, .94);
+  color: #fff;
+}
+
+.zoom[open] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.zoom__figure {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .9rem;
+  margin: 0;
+  min-width: 0;
+}
+
+.zoom__media img {
+  display: block;
+  /* width/height-Attribute des Vorschaubilds aufheben, sonst verzerrt max-height das Foto */
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: calc(100dvh - 11rem);
+  border-radius: .5rem;
+}
+
+.zoom__caption {
+  max-width: 40rem;
+  font-size: .95rem;
+  text-align: center;
+}
+
+.zoom__btn {
+  position: absolute;
   display: grid;
   place-items: center;
-  aspect-ratio: 4 / 3;
-  margin: 0;
-  border: 2px dashed var(--holly);
-  border-radius: .5rem;
-  background: rgba(111, 155, 100, .1);
-  color: var(--green);
-  font-size: .85rem;
-  font-style: italic;
-  text-align: center;
+  width: 3rem;
+  height: 3rem;
+  border: 1px solid rgba(255, 255, 255, .4);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .12);
+  color: #fff;
+  font: inherit;
+  font-size: 1.6rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.zoom__btn--close { top: 1rem; right: 1rem; font-size: 1.2rem; }
+.zoom__btn--prev { top: 50%; left: 1rem; translate: 0 -50%; }
+.zoom__btn--next { top: 50%; right: 1rem; translate: 0 -50%; }
+
+/* Mobil: Blättern-Buttons nach unten, damit sie nicht auf dem Foto liegen */
+@media (max-width: 37.5rem) {
+  .zoom { padding: 4rem 1rem 5rem; }
+  .zoom__media img { max-height: calc(100dvh - 13rem); }
+  .zoom__btn--prev,
+  .zoom__btn--next { top: auto; bottom: 1rem; translate: none; }
+  .zoom__btn--prev { left: calc(50% - 3.5rem); }
+  .zoom__btn--next { right: calc(50% - 3.5rem); }
 }
 
 .ps {

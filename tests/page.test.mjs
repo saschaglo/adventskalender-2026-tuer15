@@ -1,7 +1,7 @@
 // Static checks for the door-15 page: no browser, no dependencies (node:test).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 
 const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
 const css = readFileSync(new URL('../styles.css', import.meta.url), 'utf8');
@@ -55,10 +55,45 @@ test('cress: green sprouts grow via animation, each with height and delay index'
   assert.match(css, /--cress:\s*#[0-9a-f]{6}/i);
 });
 
-test('dummy content: steps with image placeholders and tips', () => {
-  assert.equal(count(html, /<li class="card">/g), 4);
-  assert.ok(count(html, /<figure class="placeholder">/g) >= 4);
-  assert.match(html, /<section class="tips">/);
+test('chapters follow the agreed order: print, set, cress, wrap-up, printer, materials, crafting', () => {
+  const ids = [...html.matchAll(/<section class="chapter" id="([\w-]+)"/g)].map(m => m[1]);
+  assert.deepEqual(ids, ['druck', 'set', 'kresse', 'abschluss', 'drucker', 'materialien', 'basteln']);
+  for (const id of ids) assert.match(html, new RegExp(`<a href="#${id}">`), `toc link to #${id}`);
+});
+
+test('every photo is a zoomable link with thumbnail, alt text and caption', () => {
+  const shots = html.split('<figure class="shot').slice(1);
+  assert.equal(shots.length, 19, '17 Fotos + Zertifikat + Bio-Siegel');
+  for (const shot of shots) {
+    const [, href, src, alt] = shot.match(/<a class="shot__link" href="(assets\/[\w/-]+\.jpg)"><img src="(assets\/[\w/-]+\.jpg)" alt="([^"]+)" width="\d+" height="\d+" loading="lazy"><\/a>/) ?? [];
+    assert.ok(href, shot.slice(0, 120));
+    for (const file of [href, src]) assert.ok(existsSync(new URL(`../${file}`, import.meta.url)), file);
+    assert.match(shot, /<figcaption>[^<]{10,}<\/figcaption>/);
+  }
+});
+
+test('published photos carry no camera metadata (EXIF stripped)', () => {
+  const dirs = ['assets/fotos', 'assets/fotos/klein', 'assets/zertifikate'];
+  const files = dirs.flatMap(dir => readdirSync(new URL(`../${dir}`, import.meta.url))
+    .filter(name => name.endsWith('.jpg')).map(name => `${dir}/${name}`));
+  assert.ok(files.length >= 36, `only ${files.length} images`);
+  // the originals name the camera model ("iPhone") in their EXIF block
+  for (const file of files) assert.ok(!readFileSync(new URL(`../${file}`, import.meta.url)).includes('iPhone'), file);
+});
+
+test('zoom dialog has close/prev/next and its script is loaded', () => {
+  assert.match(html, /<script src="zoom.js" defer><\/script>/);
+  assert.match(html, /<dialog class="zoom" aria-label="[^"]+">/);
+  assert.match(html, /zoom__btn--close" type="button" aria-label=/);
+  assert.match(html, /data-step="-1"/);
+  assert.match(html, /data-step="1"/);
+  assert.ok(existsSync(new URL('../zoom.js', import.meta.url)));
+});
+
+test('downloads (certificate + crafting PDFs) exist', () => {
+  const files = [...html.matchAll(/<a class="(?:card download|button)" href="([^"]+)" download>/g)].map(m => m[1]);
+  assert.equal(files.length, 3);
+  for (const file of files) assert.ok(existsSync(new URL(`../${file}`, import.meta.url)), file);
 });
 
 test('respects prefers-reduced-motion', () => {
