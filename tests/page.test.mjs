@@ -55,7 +55,8 @@ test('cress: green sprouts grow via animation, each with height and delay index'
   assert.match(css, /--cress:\s*#[0-9a-f]{6}/i);
 });
 
-test('usage guide: five numbered steps before the making-of part', () => {
+test('usage guide: five numbered steps right after the scene, before the making-of part', () => {
+  assert.ok(html.indexOf('<main>') < html.indexOf('class="scene"') && html.indexOf('class="scene"') < html.indexOf('class="guide"'));
   const guide = html.slice(html.indexOf('<section class="guide"'), html.indexOf('</section>', html.indexOf('<section class="guide"')));
   assert.equal(count(guide, /<li>/g), 5);
   assert.ok(html.indexOf('class="guide"') < html.indexOf('Ein Blick hinter die Kulissen'));
@@ -65,7 +66,6 @@ test('usage guide: five numbered steps before the making-of part', () => {
 test('chapters follow the agreed order: print, set, cress, wrap-up, printer, materials, crafting', () => {
   const ids = [...html.matchAll(/<section class="chapter" id="([\w-]+)"/g)].map(m => m[1]);
   assert.deepEqual(ids, ['druck', 'set', 'kresse', 'abschluss', 'drucker', 'materialien', 'basteln']);
-  for (const id of ids) assert.match(html, new RegExp(`<a href="#${id}">`), `toc link to #${id}`);
 });
 
 test('every photo is a zoomable link with thumbnail, alt text and caption', () => {

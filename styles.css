@@ -455,28 +455,6 @@ h1, h2, h3 { line-height: 1.2; }
 
 a { color: var(--green); }
 
-/* ---------- Inhaltsverzeichnis ---------- */
-
-.toc__list {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: .5rem;
-  margin: 1.5rem 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-.toc a {
-  display: inline-block;
-  padding: .25rem .8rem;
-  border: 1px solid var(--holly);
-  border-radius: 999px;
-  background: #fff;
-  font-size: .9rem;
-  text-decoration: none;
-}
-
 /* ---------- Kapitel ---------- */
 
 .chapter { scroll-margin-top: 1rem; }
