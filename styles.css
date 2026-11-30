@@ -481,6 +481,8 @@ a { color: var(--green); }
 
 .chapter { scroll-margin-top: 1rem; }
 
+.guide h2,
+.message h2,
 .chapter h2 {
   margin: 2.5rem 0 .75rem;
   text-align: center;
@@ -489,8 +491,62 @@ a { color: var(--green); }
   color: var(--red);
 }
 
+.guide h2 { margin-top: 1.5rem; }
+
 .chapter h3 { margin: 1.75rem 0 .75rem; font-style: italic; color: var(--green); }
 .chapter > p { margin: 0 0 1.25rem; }
+
+/* ---------- Anleitung ---------- */
+
+/* Nummern als rote Badges wie die Tür-Nummer */
+.guide__steps {
+  display: grid;
+  gap: 1rem;
+  margin: 0;
+  padding: 1.25rem;
+  border: 1px solid var(--holly);
+  border-radius: .75rem;
+  background: #fff;
+  box-shadow: 0 4px 14px rgba(47, 95, 58, .12);
+  list-style: none;
+  counter-reset: step;
+}
+
+.guide__steps > li {
+  display: grid;
+  grid-template-columns: 2.25rem 1fr;
+  gap: .9rem;
+  align-items: start;
+  counter-increment: step;
+}
+
+.guide__steps > li::before {
+  content: counter(step);
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: var(--red);
+  box-shadow: 0 0 0 2px var(--red);
+  color: #fff;
+  font-weight: 700;
+}
+
+.guide__steps strong { color: var(--green); }
+
+.note {
+  margin: .5rem 0 1.25rem;
+  padding: .5rem .85rem;
+  border-left: 3px solid var(--gold);
+  border-radius: 0 .5rem .5rem 0;
+  background: rgba(199, 154, 46, .1);
+  font-size: .92em;
+}
+
+.guide .note { margin-bottom: 0; }
+.note strong { color: var(--red); }
 
 /* ---------- Fotogalerie ---------- */
 
@@ -603,6 +659,8 @@ a { color: var(--green); }
   .star--big { top: 1.5rem; right: 1.5rem; font-size: 1.6rem; }
   .star--small { top: 3.6rem; right: 2.4rem; }
   .flake--top { top: 1.7rem; right: 3.9rem; }
+  .guide__steps { padding: 1rem .75rem; }
+  .guide__steps > li { gap: .6rem; }
   .cert { grid-template-columns: 1fr; }
   .cert .shot { max-width: 14rem; }
 }
