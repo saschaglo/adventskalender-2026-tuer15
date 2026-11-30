@@ -42,7 +42,7 @@ h1, h2, h3 { line-height: 1.2; }
   position: relative;
   max-width: 50rem;
   margin: 0 auto;
-  /* unten Platz für Stern/Schneeflocke unter dem PS */
+  /* unten Platz für Stern/Schneeflocke unter der Signatur */
   padding: clamp(2.5rem, 6vw, 4.5rem) clamp(1.25rem, 6vw, 4.5rem) 5rem;
   background: var(--paper);
   border: 3px solid var(--green);
@@ -746,13 +746,6 @@ body:has(.zoom[open]) { overflow: hidden; }
   .zoom__btn--next { right: calc(50% - 3.5rem); }
 }
 
-.ps {
-  margin-top: 2.5rem;
-  font-size: .9em;
-}
-
-.ps p { margin: 0; }
-.ps strong { color: var(--red); }
 
 /* ---------- Barrierefreiheit ---------- */
 
